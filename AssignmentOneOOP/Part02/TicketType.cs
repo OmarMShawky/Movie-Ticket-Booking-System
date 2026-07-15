@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace MovieTicketBooking;
+namespace CinemaTicketBooking.Part02;
 
 internal enum TicketType
 {

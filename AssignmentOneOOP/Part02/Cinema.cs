@@ -1,9 +1,4 @@
-﻿using MovieTicketBooking;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MovieTicketBooking;
+namespace CinemaTicketBooking.Part02;
 
 class Cinema
 {
@@ -61,14 +56,30 @@ class Cinema
     {
         return Ticket.TicketCounter; // reads the static counter from Ticket class
     }
+
     public void PrintAllTickets()
     {
         Console.WriteLine("========== All Tickets ==========");
         foreach (Ticket t in _tickets)
         {
             if (t != null)
-                Console.WriteLine(t); // calls each ticket's overridden ToString()
+            {
+                t.PrintTicket();
+                Console.WriteLine("----------------------------------");
+            }
         }
+    }
+
+    // Static method that accepts ANY Ticket (base or derived) and processes it
+    public static void ProcessTicket(Ticket t)
+    {
+        if (t == null)
+        {
+            Console.WriteLine("No ticket to process.");
+            return;
+        }
+        Console.WriteLine("========== Processing Ticket ==========");
+        t.PrintTicket(); // dynamic binding
     }
 
     public void OpenCinema()

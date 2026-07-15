@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace AssignmentOneOOP;
+﻿namespace CinemaTicketBooking.Part02;
 
 static class BookingHelper
 {

@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace MovieTicketBooking;
+namespace CinemaTicketBooking.Part02;
 
 internal class Projector
 {
@@ -36,8 +36,6 @@ internal class Ticket
         {
             if (value > 0)
                 _price = value;
-
-            Price = _price;
         }
     }
     public TicketType TicketType { get; set; }
@@ -64,6 +62,12 @@ internal class Ticket
 
     }
 
+    // Lets StandardTicket / VIPTicket / IMAXTicket construct with (movieName, decimal price)
+    public Ticket(string movieName, decimal price)
+        : this(movieName, TicketType.Standard, new Seat(), (double)price)
+    {
+    }
+
     public override string ToString()
     {
         return $"Ticket #{TicketId} | {MovieName} | Price: {Price} EGP | After Tax: {PriceAfterTax:F2} EGP";
@@ -85,12 +89,23 @@ internal class Ticket
         return _price;
     }
 
+    // 1.a Base version of PrintTicket(). Marked virtual so child classes
+    // can override it and add their own ticket-specific fields.
+    public virtual void PrintTicket()
+    {
+        Console.WriteLine($"Ticket ID       : {TicketId}");
+        Console.WriteLine($"Movie Name      : {MovieName}");
+        Console.WriteLine($"Price           : {Price:F2} EGP");
+        Console.WriteLine($"Price After Tax : {PriceAfterTax:F2} EGP");
+    }
+
+    // Existing overload (different signature = overloading, not overriding)
     public void PrintTicket(double taxPercent)
     {
-        Console.WriteLine($"Movie Name          : {MovieName}");
-        Console.WriteLine($"TicketType          : {TicketType}");
-        Console.WriteLine($"Seat                : {Seat}");
-        Console.WriteLine($"Price               : {_price}");
+        Console.WriteLine($"Movie Name                 : {MovieName}");
+        Console.WriteLine($"TicketType                 : {TicketType}");
+        Console.WriteLine($"Seat                       : {Seat}");
+        Console.WriteLine($"Price                      : {_price}");
         Console.WriteLine($"Total ({taxPercent}% tax   : {CalcTotal(taxPercent)}");
     }
 
@@ -100,6 +115,19 @@ internal class Ticket
         Console.WriteLine($"Type  : {TicketType}");
         Console.WriteLine($"Seat  : {Seat}");
         Console.WriteLine($"Price : {_price:F2}");
+    }
+
+    // 1.b Two overloaded versions of SetPrice
+    public void SetPrice(decimal price)
+    {
+        if (price > 0)
+            Price = (double)price;
+    }
+
+    public void SetPrice(decimal basePrice, decimal multiplier)
+    {
+        if (basePrice > 0 && multiplier > 0)
+            Price = (double)(basePrice * multiplier);
     }
 
     public int GetTotalTicketsSold() => TicketCounter;

@@ -1,9 +1,8 @@
-﻿using MovieTicketBooking;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CinemaTicketBooking;
+namespace CinemaTicketBooking.Part02;
 
 class StandardTicket : Ticket
 {
@@ -18,5 +17,12 @@ class StandardTicket : Ticket
     public override string ToString()
     {
         return base.ToString() + $" | Seat: {SeatNumber}";
+    }
+
+    // 2.a Prints base ticket info + SeatNumber
+    public override void PrintTicket()
+    {
+        base.PrintTicket();
+        Console.WriteLine($"Seat            : {SeatNumber}");
     }
 }

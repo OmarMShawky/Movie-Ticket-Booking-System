@@ -1,0 +1,52 @@
+Q1 : What is the difference between static binding and dynamic binding? When does each one happen?
+
+Static Binding (Early Binding)
+The compiler decides at compile time which method/member to call.
+Based on the declared (compile-time) type of the variable/reference, not the actual object type.
+Faster, because there's no runtime overhead of figuring out which method to call.
+Applies to: normal (non-virtual) methods, static methods, overloaded methods, private/sealed methods, and fields.
+
+Dynamic Binding (Late Binding)
+The decision of which method to call is made at runtime, based on the actual (runtime) type of the object.
+Used with virtual, override, and abstract methods (polymorphism).
+Slightly slower than static binding because of the runtime lookup (via the virtual method table).
+
+-------------------------------------------------------------------------------------------------------------
+Q2 :  What is the difference between method overloading and method overriding?
+
+Overloading
+Happens through Same method name, different signature (different parameters) in the same class
+Happens within one class (compile-time polymorphism)
+Static (early) binding
+
+Overriding
+Same method name, same signature, redefined in a derived(child) class inheriting from parent class having same method
+Provide a specific implementation of a method already defined in the parent class
+Happens between base and child class in runtime polymorphism
+compiler doesn't know which method should be called in compile time : Dynamic (late) binding
+keywords used : virtual (for method in base class) + override (for method in derived class)
+
+
+-------------------------------------------------------------------------------------------------------------
+Q3 : What keywords are used for Method Overriding? What does each one mean ?
+
+"virtual"
+Used in the base class to mark a method as overridable.
+It tells the compiler "derived classes are allowed to provide their own implementation of this method.
+
+"override"
+Used in the derived class to provide a new implementation of a virtual (or abstract) method inherited from the base class.
+
+"abstract"
+Used in an abstract class to declare a method without any implementation.
+Any non-abstract derived class must override it using override
+
+"sealed"
+Used with override to prevent further overriding in any class that inherits from this derived class.
+
+"new"
+it hides the base class method instead of overriding it (Not true overriding).
+Binding for a new method is static, not dynamic.
+
+"base"
+Used inside an overriding method to call the base class's version of the method.
