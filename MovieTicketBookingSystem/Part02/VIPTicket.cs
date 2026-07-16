@@ -21,11 +21,7 @@ class VIPTicket : Ticket
         return base.ToString() + $" | Lounge: {(LoungeAccess ? "Yes" : "No")} | Service Fee: {ServiceFee} EGP";
     }
 
-    // 2.b Prints base ticket info + LoungeAccess + ServiceFee
-    public override void PrintTicket()
-    {
-        base.PrintTicket();
-        Console.WriteLine($"Lounge Access   : {(LoungeAccess ? "Yes" : "No")}");
-        Console.WriteLine($"Service Fee     : {ServiceFee} EGP");
-    }
+    // Supplies VIPTicket's specific detail for the unified PrintTicket().
+    protected override string GetSpecificDetails() =>
+        $"Lounge: {(LoungeAccess ? "Yes" : "No")} | Fee: {ServiceFee:0.##}";
 }

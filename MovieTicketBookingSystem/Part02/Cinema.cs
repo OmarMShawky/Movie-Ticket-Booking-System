@@ -54,18 +54,18 @@ class Cinema
     }
     public static int TotalTicketsSold()
     {
-        return Ticket.TicketCounter; // reads the static counter from Ticket class
+        return Ticket.TicketCounter;
     }
 
     public void PrintAllTickets()
     {
-        Console.WriteLine("========== All Tickets ==========");
+        Console.WriteLine("--- All Tickets ---");
         foreach (Ticket t in _tickets)
         {
             if (t != null)
             {
-                t.PrintTicket();
-                Console.WriteLine("----------------------------------");
+                IPrintable printable = t;
+                printable.PrintTicket();
             }
         }
     }
@@ -84,13 +84,13 @@ class Cinema
 
     public void OpenCinema()
     {
-        Console.WriteLine("========== Cinema Opened ==========");
+        Console.WriteLine("=== Cinema Opened ===");
         _projector.Start();
     }
 
     public void CloseCinema()
     {
-        Console.WriteLine("========== Cinema Closed ==========");
+        Console.WriteLine("=== Cinema Closed ===");
         _projector.Stop();
     }
 }

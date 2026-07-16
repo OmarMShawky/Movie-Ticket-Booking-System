@@ -8,4 +8,14 @@ static class BookingHelper
         _bookingCounter++;
         return $"BK-{_bookingCounter}";
     }
+
+    public static void PrintAll(IPrintable[] items)
+    {
+        if (items == null) return;
+
+        foreach (IPrintable item in items)
+        {
+            item?.PrintTicket();
+        }
+    }
 }

@@ -1,52 +1,118 @@
-Q1 : What is the difference between static binding and dynamic binding? When does each one happen?
+Q1 : What is an interface in C#? Why do we use interfaces instead of depending on concrete classes directly?
+	 Mention at least three benefits of using interfaces.
 
-Static Binding (Early Binding)
-The compiler decides at compile time which method/member to call.
-Based on the declared (compile-time) type of the variable/reference, not the actual object type.
-Faster, because there's no runtime overhead of figuring out which method to call.
-Applies to: normal (non-virtual) methods, static methods, overloaded methods, private/sealed methods, and fields.
-
-Dynamic Binding (Late Binding)
-The decision of which method to call is made at runtime, based on the actual (runtime) type of the object.
-Used with virtual, override, and abstract methods (polymorphism).
-Slightly slower than static binding because of the runtime lookup (via the virtual method table).
-
--------------------------------------------------------------------------------------------------------------
-Q2 :  What is the difference between method overloading and method overriding?
-
-Overloading
-Happens through Same method name, different signature (different parameters) in the same class
-Happens within one class (compile-time polymorphism)
-Static (early) binding
-
-Overriding
-Same method name, same signature, redefined in a derived(child) class inheriting from parent class having same method
-Provide a specific implementation of a method already defined in the parent class
-Happens between base and child class in runtime polymorphism
-compiler doesn't know which method should be called in compile time : Dynamic (late) binding
-keywords used : virtual (for method in base class) + override (for method in derived class)
+	 an interface is a contract that says any class that implements me must provide these methods or properties
+	 benefits:
+	 1.	loose coupling
+		interfaces decouple my code from specific implementations which makes future changes easier
+	2.	testability
+		If my code depends on IRepository, I can plug in a TestRepository or MockRepository during unit testing
+	3. flexibility
+		interfaces allow multiple implementations, which gives my system flexibility to change to any class freely by
+		changing one line of code only instead of changing to the new class everywhere
 
 
--------------------------------------------------------------------------------------------------------------
-Q3 : What keywords are used for Method Overriding? What does each one mean ?
 
-"virtual"
-Used in the base class to mark a method as overridable.
-It tells the compiler "derived classes are allowed to provide their own implementation of this method.
+--------------------------------------------------------------------------------------------------------------------
+Q2 : Look at the following code and answer the questions below:
 
-"override"
-Used in the derived class to provide a new implementation of a virtual (or abstract) method inherited from the base class.
+interface IEnglishSpeaker
+{
+    void Greet();
+}
 
-"abstract"
-Used in an abstract class to declare a method without any implementation.
-Any non-abstract derived class must override it using override
+interface IArabicSpeaker
+{
+    void Greet();
+}
 
-"sealed"
-Used with override to prevent further overriding in any class that inherits from this derived class.
+class Translator : IEnglishSpeaker, IArabicSpeaker
+{
+    public void Greet()
+    {
+        Console.WriteLine("Hello / Ahlan");
+    }
+}
+a)	What is the problem with this design? Both interfaces have a method called Greet() ?
+	how does the class handle it currently?
+answer=>
+	The problem is that both interfaces declare the identical signature void Greet()
+	The class provides one Greet() method, which is treated as the implementation for both interfaces.
+	I can not give IEnglishSpeaker.Greet() different behavior from IArabicSpeaker.Greet()
 
-"new"
-it hides the base class method instead of overriding it (Not true overriding).
-Binding for a new method is static, not dynamic.
+b)	How would you fix this so IEnglishSpeaker.Greet() says "Hello" and IArabicSpeaker.Greet() says "Ahlan"?
+	What is this technique called?
+answer=>
+	the code after fixing
+	class Translator : IEnglishSpeaker, IArabicSpeaker
+	{
+		void IEnglishSpeaker.Greet()
+		{
+			Console.WriteLine("Hello");
+		}
 
-"base"
-Used inside an overriding method to call the base class's version of the method.
+		void IArabicSpeaker.Greet()
+		{
+			Console.WriteLine("Ahlan");
+		}
+	}
+
+	this technique is called explicit interface implementation
+
+
+c)	After applying your fix, can you call Greet() directly on a Translator object (e.g. translator.Greet())?
+	Why or why not? How do you call each version?
+answer=>
+
+	 No, I can't call Greet() directly becuase explicit interface implementations aren't part of the member class
+	 they only exist "through" the interface type. You must access them via a reference/cast to the specific interface
+
+--------------------------------------------------------------------------------------------------------------------
+
+Q3 : Explain the difference between a shallow copy and a deep copy.
+	 When would you use each one? What is the risk of using a shallow copy when the object has reference-type fields?
+
+answer=>
+
+	Shallow copy:
+	copies the object's fields as-is. Value-type fields get their actual values duplicated
+	reference-type fields just copy the reference, so original and copy end up pointing to the same underlying object.
+
+	used when reference fields are immutable, or when sharing that sub-object is intentional,
+	or when performance/simplicity matters more than isolation.
+
+	Deep copy:
+	recursively duplicates everything, including new independent instances of any referenced objects,
+	so the copy is fully detached from the original.
+
+	used when you want to modify the copy without any risk of affecting the original or vice versa
+
+--------------------------------------------------------------------------------------------------------------------
+
+Q4 : Look at the following code and determine the output. Explain why.
+
+class Department { public string Name; }
+class Employee
+{
+    public string Title;
+    public Department Dept;
+    public Employee ShallowCopy() => (Employee)this.MemberwiseClone();
+}
+
+var e1 = new Employee { Title = "Dev", Dept = new Department { Name = "IT" } };
+var e2 = e1.ShallowCopy();
+e2.Title = "QA";
+e2.Dept.Name = "Testing";
+
+Console.WriteLine($"{e1.Title} - {e1.Dept.Name}");
+Console.WriteLine($"{e2.Title} - {e2.Dept.Name}");
+
+answer=>
+	
+	output is
+			 Dev - Testing
+			 QA - Testing
+
+
+	because
+	MemberwiseClone() did a shallow copy.

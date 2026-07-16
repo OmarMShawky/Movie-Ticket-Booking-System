@@ -20,10 +20,6 @@ class IMAXTicket : Ticket
         return base.ToString() + $" | IMAX 3D: {(Is3D ? "Yes" : "No")}";
     }
 
-    // 2.c Prints base ticket info + whether it is 3D
-    public override void PrintTicket()
-    {
-        base.PrintTicket();
-        Console.WriteLine($"IMAX 3D         : {(Is3D ? "Yes" : "No")}");
-    }
+    protected override string GetSpecificDetails()
+        => $"3D: {(Is3D ? "Yes" : "No")}";
 }

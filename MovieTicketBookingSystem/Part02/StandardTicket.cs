@@ -19,10 +19,6 @@ class StandardTicket : Ticket
         return base.ToString() + $" | Seat: {SeatNumber}";
     }
 
-    // 2.a Prints base ticket info + SeatNumber
-    public override void PrintTicket()
-    {
-        base.PrintTicket();
-        Console.WriteLine($"Seat            : {SeatNumber}");
-    }
+    // Supplies StandardTicket's specific detail for the unified PrintTicket().
+    protected override string GetSpecificDetails() => $"Seat: {SeatNumber}";
 }
